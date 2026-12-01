@@ -1,17 +1,17 @@
-﻿
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-
-// MODIFICADO: importar BrowserRouter desde react-router-dom
-import { BrowserRouter } from 'react-router-dom'
-
-import App from './App.jsx'
-import './index.css'
+import { BrowserRouter } from 'react-router'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import App from './app/App'
+import { AppErrorBoundary } from './app/AppErrorBoundary'
+import './app/index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <AppErrorBoundary>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </AppErrorBoundary>
   </StrictMode>,
 )
